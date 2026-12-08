@@ -30,6 +30,16 @@ On first open, click **Load the Grove and solar test campaigns**, check each cam
 
 PowerShell example: `$env:GF_MODEL="your-model"; npm start`. Offline demo: `npm run start:mock`.
 
+## Using the app
+
+- **Dashboard**: start a campaign from one sentence, see stats, upcoming deadlines and every campaign's progress (Brief, Search, Pick grants, Draft, Package).
+- **Campaign**: three tabs. *Brief* to check and edit what the search uses (keywords as tags, funding categories and entity types as toggles). *Opportunities* to filter, search and sort the ranking, switch the entity type you're applying as, tune weights, open any grant for the full score breakdown, and tick grants to pursue. *Applications* for everything you're pursuing.
+- **Applicants**: each applicant's evidence vault, with facts to confirm, writing samples and saved answers.
+- **Application editor**: sections save as you type, each with a word meter and its style and fact flags; a readiness panel, one-click approval and the package downloads sit alongside.
+- Works on phones (the sidebar becomes a menu) and follows your system's light or dark theme; switch it at the bottom of the sidebar.
+
+The UI is plain JavaScript modules in `public/js` with no build step.
+
 ## How it works
 
 1. **Campaign builder** (`src/campaign`): parses your sentence (applicant, entity type, location, project, keywords, Grants.gov categories), then the model refines it. You confirm the brief before anything runs.

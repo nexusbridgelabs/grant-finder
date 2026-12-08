@@ -158,3 +158,25 @@ test('Codex adapter reports a missing CLI clearly', async () => {
   const p = new CodexProvider({ bin: 'definitely-not-codex-gf', model: '', timeoutMs: 5000 });
   await assert.rejects(p.complete('hi'), /Could not find the Codex CLI|exited with code/);
 });
+
+test('dashboard lists and deletes cascade correctly', async () => {
+  const { gf, dir } = setup();
+  const [grove] = await gf.seed();
+  await gf.startCampaign(grove.id);
+  const top = gf.campaignView(grove.id).ranked[0];
+  const [app] = gf.selectOpportunities(grove.id, [top.oppId]);
+  const camps = gf.listCampaigns();
+  assert.equal(camps.find((c) => c.id === grove.id).counts.applications, 1);
+  assert.equal(camps[0].log, undefined, 'list omits the search log');
+  const apps = gf.listApplications();
+  assert.equal(apps[0].id, app.id);
+  assert.ok(apps[0].checklist.total > 0);
+  gf.deleteApplication(app.id);
+  assert.equal(gf.getCampaign(grove.id).selected.length, 0);
+  const [again] = gf.selectOpportunities(grove.id, [top.oppId]);
+  gf.deleteProfile(grove.profileId);
+  assert.equal(gf.getCampaign(grove.id).profileId, null);
+  gf.deleteCampaign(grove.id);
+  assert.equal(gf.store.get('applications', again.id), null);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

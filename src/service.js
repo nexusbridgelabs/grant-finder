@@ -245,6 +245,68 @@ export class GrantFinder {
     return p;
   }
 
+  // ---- Lists and housekeeping for the dashboard ----
+  listCampaigns() {
+    const apps = this.store.list('applications');
+    return this.store.list('campaigns')
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map((c) => {
+        const mine = apps.filter((a) => a.campaignId === c.id);
+        return {
+          ...c,
+          log: undefined,
+          counts: {
+            opportunities: c.opportunityIds.length,
+            applications: mine.length,
+            ready: mine.filter((a) => a.status === 'ready').length,
+          },
+        };
+      });
+  }
+
+  listApplications() {
+    return this.store.list('applications').map((a) => {
+      const opp = this.store.get('opportunities', a.oppId) || {};
+      const c = this.store.get('campaigns', a.campaignId);
+      let done = 0, total = 0;
+      if (c && opp.id) {
+        const cl = reviewChecklist(a, { opp, brief: c.brief, profile: c.profileId ? this.store.get('profiles', c.profileId) : null });
+        total = cl.items.filter((i) => i.blocking).length;
+        done = cl.items.filter((i) => i.blocking && i.ok).length;
+      }
+      return { id: a.id, campaignId: a.campaignId, campaignPurpose: c?.purpose, oppId: a.oppId, title: opp.title, funder: opp.funder, deadline: opp.deadline, status: a.status, mode: a.mode, checklist: { done, total }, updatedAt: a.updatedAt || a.createdAt };
+    }).sort((x, y) => (x.deadline || '9999').localeCompare(y.deadline || '9999'));
+  }
+
+  deleteCampaign(id) {
+    this.getCampaign(id);
+    for (const a of this.store.list('applications')) if (a.campaignId === id) delete this.store.db.applications[a.id];
+    this.store.remove('campaigns', id);
+    return { ok: true };
+  }
+
+  deleteApplication(id) {
+    const { app, c } = this.ctx(id);
+    this.store.remove('applications', id);
+    this.store.patch('campaigns', c.id, { selected: c.selected.filter((o) => o !== app.oppId) });
+    return { ok: true };
+  }
+
+  deleteProfile(id) {
+    this.getProfile(id);
+    for (const c of this.store.list('campaigns')) if (c.profileId === id) this.store.patch('campaigns', c.id, { profileId: null });
+    this.store.remove('profiles', id);
+    return { ok: true };
+  }
+
+  updateProfileInfo(id, { name, entityType }) {
+    return this.updateProfile(id, (p) => {
+      if (name?.trim()) p.name = name.trim();
+      if (entityType !== undefined) p.entityType = entityType || null;
+      return p;
+    });
+  }
+
   // ---- Seeds: the two test campaigns ----
   async seed() {
     const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'seeds', 'campaigns.json');

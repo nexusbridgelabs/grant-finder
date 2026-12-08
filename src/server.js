@@ -8,7 +8,7 @@ import { Store } from './store.js';
 import { createLLM } from './llm/adapter.js';
 import { GrantFinder } from './service.js';
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json' };
+const TYPES = { '.svg': 'image/svg+xml', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json' };
 
 export function createServer(gf, { publicDir = path.join(config.root, 'public') } = {}) {
   const routes = [];
@@ -29,7 +29,12 @@ export function createServer(gf, { publicDir = path.join(config.root, 'public') 
   on('DELETE', '/api/profiles/:id/samples/:sid', (p) => gf.deleteSample(p.id, p.sid));
   on('POST', '/api/profiles/:id/library', (p, b) => gf.addLibrary(p.id, b));
 
-  on('GET', '/api/campaigns', () => gf.store.list('campaigns').sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+  on('GET', '/api/campaigns', () => gf.listCampaigns());
+  on('DELETE', '/api/campaigns/:id', (p) => gf.deleteCampaign(p.id));
+  on('GET', '/api/applications', () => gf.listApplications());
+  on('DELETE', '/api/applications/:id', (p) => gf.deleteApplication(p.id));
+  on('PATCH', '/api/profiles/:id', (p, b) => gf.updateProfileInfo(p.id, b));
+  on('DELETE', '/api/profiles/:id', (p) => gf.deleteProfile(p.id));
   on('POST', '/api/campaigns', (_, b) => gf.createCampaign(b));
   on('GET', '/api/campaigns/:id', (p) => gf.campaignView(p.id));
   on('PATCH', '/api/campaigns/:id', (p, b) => { gf.updateCampaign(p.id, b); return gf.campaignView(p.id); });
