@@ -1,0 +1,47 @@
+[
+  {
+    "purpose": "grants to fund a robotics course at a charter school called the Grove in Redlands, CA",
+    "profile": {
+      "name": "The Grove (charter school)",
+      "entityType": "charter_school",
+      "location": { "city": "Redlands", "county": "San Bernardino", "state": "CA" },
+      "facts": [
+        { "label": "School name", "value": "The Grove", "source": "campaign purpose" },
+        { "label": "School type", "value": "Charter school", "source": "campaign purpose" },
+        { "label": "Location", "value": "Redlands, California (San Bernardino County)", "source": "campaign purpose" },
+        { "label": "Project", "value": "A new robotics course", "source": "campaign purpose" }
+      ]
+    },
+    "brief": {
+      "applicantName": "The Grove",
+      "entityType": "charter_school",
+      "location": { "city": "Redlands", "county": "San Bernardino", "state": "CA" },
+      "project": "A new robotics course for students at the Grove charter school",
+      "mode": "project",
+      "keywords": ["robotics", "STEM education", "engineering", "computer science", "career technical education", "K-12 education", "after school", "maker education"],
+      "fundingCategories": ["ED", "ST"]
+    }
+  },
+  {
+    "purpose": "grants to fund solar projects, development and testing",
+    "profile": {
+      "name": "Justin (solar venture)",
+      "entityType": "individual",
+      "location": { "city": "Upland", "county": "San Bernardino", "state": "CA" },
+      "facts": [
+        { "label": "Applicant", "value": "Justin, applying as an individual today; open to forming a company or nonprofit", "source": "campaign setup" },
+        { "label": "Location", "value": "Upland, California (San Bernardino County)", "source": "campaign setup" }
+      ]
+    },
+    "brief": {
+      "applicantName": "Justin (solar venture)",
+      "entityType": "individual",
+      "entityScenarios": ["individual", "small_business", "fiscal_sponsor"],
+      "location": { "city": "Upland", "county": "San Bernardino", "state": "CA" },
+      "project": "Solar projects, including development and testing of solar technology",
+      "mode": "explore",
+      "keywords": ["solar", "photovoltaic", "solar energy technologies", "renewable energy", "clean energy", "energy storage", "research and development", "technology demonstration", "SBIR"],
+      "fundingCategories": ["EN", "ST", "ENV"]
+    }
+  }
+]
